@@ -1,27 +1,39 @@
 # Selenium Automation Framework
 
-A Java-based test automation framework built using Selenium WebDriver, TestNG, and Maven to automate end-to-end testing of the SauceDemo e-commerce application.
+A Java-based Selenium test automation framework designed to perform end-to-end testing of the SauceDemo e-commerce application.
 
-The framework follows the Page Object Model (POM) design pattern and includes automated test execution, assertions, HTML reporting, failure screenshots, and continuous integration using GitHub Actions.
+Built using Selenium WebDriver, Java, TestNG, and Maven, this framework follows the Page Object Model (POM) design pattern and supports both **local browser execution and Docker-based remote browser automation using Selenium Grid**.
+
+It also includes automated test reporting, failure screenshots, and continuous integration using GitHub Actions.
 
 ## Project Overview
 
-This project automates important e-commerce application workflows, including user authentication, product browsing, shopping cart operations, and checkout.
+This project automates real-world e-commerce workflows, including authentication, product browsing, shopping cart operations, and checkout.
 
-It is designed to demonstrate practical skills in test automation, framework development, test reporting, and CI integration.
+The framework demonstrates practical implementation of:
+
+- Selenium WebDriver automation
+- Page Object Model architecture
+- Remote browser execution using Docker Selenium Grid
+- Automated test execution with TestNG
+- HTML reporting with ExtentReports
+- Failure screenshot capture
+- CI automation using GitHub Actions
 
 ## Features
 
-- Automated login testing (valid and invalid credentials)
+- Valid and invalid login testing
 - Product listing and price verification
 - Add-to-cart functionality
 - Remove-from-cart functionality
 - End-to-end checkout testing
 - Page Object Model (POM) architecture
-- TestNG assertions and test execution
-- ExtentReports HTML test reporting
+- TestNG assertions and execution
+- ExtentReports HTML reporting
 - Automatic screenshots on test failures
-- Maven-based test execution
+- Local Chrome browser execution
+- Docker-based Selenium Grid execution
+- RemoteWebDriver integration
 - GitHub Actions CI pipeline
 - Headless Chrome execution in CI environments
 
@@ -30,11 +42,13 @@ It is designed to demonstrate practical skills in test automation, framework dev
 | Technology | Purpose |
 |---|---|
 | Java 17 | Programming language |
-| Selenium WebDriver | Browser automation |
-| TestNG | Test framework |
+| Selenium WebDriver 4.27.0 | Browser automation |
+| TestNG 7.10.2 | Test framework |
 | Maven | Build and dependency management |
-| ExtentReports | HTML test reporting |
-| ChromeDriver | Browser automation |
+| ExtentReports 5.1.2 | HTML test reporting |
+| Docker | Containerization |
+| Selenium Grid 4.55.0 | Remote browser execution |
+| Chrome | Browser automation |
 | Git & GitHub | Version control |
 | GitHub Actions | Continuous Integration |
 
@@ -70,6 +84,7 @@ selenium-automation-framework/
 │
 ├── reports/
 ├── screenshots/
+├── docker-compose.yml
 ├── pom.xml
 ├── testng.xml
 ├── .gitignore
@@ -83,8 +98,8 @@ selenium-automation-framework/
 | Valid Login | Verify login with valid credentials |
 | Invalid Login | Verify rejection of invalid credentials |
 | Product Display | Verify product names and prices |
-| Add to Cart | Verify that products can be added |
-| Remove from Cart | Verify that products can be removed |
+| Add to Cart | Verify products can be added |
+| Remove from Cart | Verify products can be removed |
 | Checkout | Verify successful order completion |
 
 **Total automated test cases: 6**
@@ -104,12 +119,11 @@ Test credentials:
 
 ### Prerequisites
 
-Install the following:
-
 - Java JDK 17
 - Apache Maven
 - Google Chrome
 - Git
+- Docker Desktop (for Docker execution)
 
 ### Clone the Repository
 
@@ -123,15 +137,73 @@ git clone https://github.com/mallikarjuna2410/selenium-automation-framework-2026
 cd selenium-automation-framework-2026
 ```
 
-### Execute Automated Tests
+## Local Browser Execution
+
+Run the complete test suite using your local Chrome browser:
 
 ```bash
 mvn clean test
 ```
 
-Maven automatically downloads the required dependencies and executes the TestNG test suite.
+Selenium Manager handles browser driver setup.
 
-Selenium Manager handles the browser driver setup.
+## Docker Selenium Grid Integration
+
+This framework supports remote browser execution using Docker Selenium Grid.
+
+The Selenium Chrome container provides a browser environment isolated from the host machine.
+
+### Start Selenium Grid
+
+Make sure Docker Desktop is running.
+
+```bash
+docker compose up -d
+```
+
+### Verify Selenium Grid
+
+```bash
+curl.exe http://localhost:4444/status
+```
+
+The Grid should report:
+
+```json
+{
+  "value": {
+    "ready": true
+  }
+}
+```
+
+### Execute Tests Using Docker Chrome
+
+In PowerShell:
+
+```powershell
+$env:SELENIUM_REMOTE_URL="http://127.0.0.1:4444"
+mvn clean test
+```
+
+The framework connects to Selenium Grid using RemoteWebDriver and executes tests inside the Docker Chrome container.
+
+### Stop Selenium Grid
+
+```bash
+docker compose down
+```
+
+## Execution Modes
+
+The framework supports two execution environments.
+
+| Execution Mode | Browser | Configuration |
+|---|---|---|
+| Local | Windows Chrome | Default |
+| Remote | Docker Chrome | SELENIUM_REMOTE_URL |
+
+This allows developers to switch between local and containerized browser execution without modifying the test classes.
 
 ## Test Reporting
 
@@ -178,11 +250,24 @@ CI execution includes:
 3. Maven test execution.
 4. HTML reports and screenshots uploaded as workflow artifacts.
 
-GitHub Actions workflow:
+Workflow location:
 
 ```text
 .github/workflows/selenium-tests.yml
 ```
+
+## Test Execution Results
+
+The framework has been successfully tested in both local and Docker environments.
+
+| Environment | Tests | Passed | Failed | Result |
+|---|---:|---:|---:|---|
+| Local Chrome | 6 | 6 | 0 | SUCCESS |
+| Docker Selenium Grid | 6 | 6 | 0 | SUCCESS |
+
+**Latest verified local execution: BUILD SUCCESS**
+
+**Latest verified Docker execution: BUILD SUCCESS**
 
 ## Design Pattern
 
@@ -201,7 +286,7 @@ This improves:
 
 - Cross-browser testing
 - Parallel test execution
-- Docker-based Selenium execution
+- Selenium Grid multi-browser support
 - Advanced test data management
 - Additional end-to-end scenarios
 
@@ -215,4 +300,4 @@ GitHub: https://github.com/mallikarjuna2410
 
 ---
 
-*Developed as a hands-on Selenium WebDriver automation project to demonstrate software testing and continuous integration skills.*
+*Developed as a hands-on Selenium automation project demonstrating browser automation, Docker integration, remote execution, and continuous integration.*
